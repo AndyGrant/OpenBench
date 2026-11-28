@@ -330,11 +330,13 @@ body, html, main{
     max-width: 0;
 }
 
-/* Tags share the diff cell: right-aligned, one line, the diff link flush at the
-   right edge so it still forms a clean column with the tags running back from it. */
-#content .test-list td.test-flags {
-    text-align: right;
+/* Tags live in the info cell, which already soaks up all the slack width, so
+   they cost the other columns nothing. Floated to the cell's right edge; the
+   info text wraps beside them. */
+#content .test-flags {
+    float: right;
     white-space: nowrap;
+    margin-left: 1rem;
 }
 
 #content .test-flag {
@@ -342,7 +344,10 @@ body, html, main{
     letter-spacing: 0.09em;
     text-transform: uppercase;
     font-size: 0.8em;
-    margin-right: 0.55rem;
+}
+
+#content .test-flag + .test-flag {
+    margin-left: 0.55rem;
 }
 
 /* Colour groups the kind of fact: red = something went wrong, yellow = how the
