@@ -330,13 +330,25 @@ body, html, main{
     max-width: 0;
 }
 
-/* Tags live in the info cell, which already soaks up all the slack width, so
-   they cost the other columns nothing. Floated to the cell's right edge; the
-   info text wraps beside them. */
+/* Name and tags share a flex row: the tags are pushed to the right edge, and
+   the row's natural width is name + gap + tags, so the column only grows when
+   a tag would otherwise overlap the name. */
+#content .name-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+#content .name-line a {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
 #content .test-flags {
-    float: right;
     white-space: nowrap;
-    margin-left: 1rem;
+    margin-left: auto;
 }
 
 #content .test-flag {

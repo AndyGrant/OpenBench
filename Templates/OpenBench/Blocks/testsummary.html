@@ -4,11 +4,14 @@
     <div class="owner-engine">{{test.dev_engine}}</div>
 </td>
 <td class="test-name">
-    <a href="{{test|workload_url}}">{{test|prettyDevName}}</a>
+    <div class="name-line">
+        <a href="{{test|workload_url}}">{{test|prettyDevName}}</a>
+        <span class="test-flags">{% if test.error %}<span class="test-flag flag-crash" title="Crash or illegal move">crash</span>{% endif %}{% if test|test_is_time_odds %}<span class="test-flag flag-odds" title="Dev and base run different time controls">time odds</span>{% endif %}{% if test|test_is_smp %}<span class="test-flag flag-smp" title="Both sides run multiple threads">smp</span>{% endif %}{% if test|test_is_smp_odds %}<span class="test-flag flag-odds" title="Dev and base run different thread counts">smp odds</span>{% endif %}{% if test|test_is_fischer %}<span class="test-flag flag-frc" title="Fischer random chess">frc</span>{% endif %}</span>
+    </div>
 </td>
 <td class="test-diff textcenter"><a href="{{test|gitDiffLink}}">diff</a></td>
 <td class="test-tc">
     {{test.dev_time_control}}
 </td>
 <td class='statblock statblock-{{test|testResultColour}}'><strong>{{test|shortStatBlock|linebreaksbr}}</strong></td>
-<td class="test-info"><span class="test-flags">{% if test.error %}<span class="test-flag flag-crash" title="Crash or illegal move">crash</span>{% endif %}{% if test|test_is_time_odds %}<span class="test-flag flag-odds" title="Dev and base run different time controls">time odds</span>{% endif %}{% if test|test_is_smp %}<span class="test-flag flag-smp" title="Both sides run multiple threads">smp</span>{% endif %}{% if test|test_is_smp_odds %}<span class="test-flag flag-odds" title="Dev and base run different thread counts">smp odds</span>{% endif %}{% if test|test_is_fischer %}<span class="test-flag flag-frc" title="Fischer random chess">frc</span>{% endif %}</span><div>{{test.info}}</div></td>
+<td class="test-info"><div>{{test.info}}</div></td>
