@@ -330,6 +330,38 @@ body, html, main{
     max-width: 0;
 }
 
+/* Tags share the diff cell: right-aligned, one line, the diff link flush at the
+   right edge so it still forms a clean column with the tags running back from it. */
+#content .test-list td.test-flags {
+    text-align: right;
+    white-space: nowrap;
+}
+
+#content .test-flag {
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-size: 0.8em;
+    margin-right: 0.55rem;
+}
+
+/* Colour groups the kind of fact: red = something went wrong, yellow = how the
+   test is run, orange = the sides are not equal, green = which chess is played. */
+#content .flag-crash { color: #C2575B; }
+#content .flag-smp   { color: #C9B45F; }
+#content .flag-odds  { color: #D89B58; }
+#content .flag-frc   { color: #6FB07F; }
+
+/* Author over engine in one cell. The stat block (two lines at 13px plus its
+   padding, ~35px) sets the row height, so the pair is sized to fit inside that:
+   two 13px lines and almost no vertical padding. */
+#content .test-list tr td.test-owner {
+    font-size: 13px;
+    line-height: 15px;
+    padding-top: 2px;
+    padding-bottom: 1px;
+}
+
 #content .test-list tr td.test-info div {
     max-height: 5.8em;
     overflow: hidden;
@@ -562,12 +594,18 @@ td pre {
         grid-template-columns: auto auto minmax(0, 1fr) auto;
     }
 
-    #content .test-list tr td.test-author {
-        grid-column: 2;
+    /* The cell dissolves so author and engine are grid items as before */
+    #content .test-list tr td.test-owner {
+        display: contents;
     }
 
-    #content .test-list tr td.test-engine {
+    #content .test-list tr .owner-author,
+    #content .test-list tr .owner-engine {
         grid-column: 2;
+        padding: 4px 12px;
+    }
+
+    #content .test-list tr .owner-engine {
         order: 2;
     }
 
@@ -586,7 +624,7 @@ td pre {
         order: 2;
     }
 
-    #content .test-list tr td.datestamp ~ td.test-engine {
+    #content .test-list tr td.datestamp ~ td.test-owner .owner-engine {
         grid-column: 1;
     }
 

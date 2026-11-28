@@ -366,6 +366,12 @@ def test_is_smp_odds(test):
     base_threads = int(OpenBench.utils.extract_option(test.base_options, 'Threads'))
     return dev_threads != base_threads
 
+def test_is_smp(test):
+    # Both sides multi-threaded: SMP, as opposed to SMP odds
+    dev_threads  = int(OpenBench.utils.extract_option(test.dev_options , 'Threads'))
+    base_threads = int(OpenBench.utils.extract_option(test.base_options, 'Threads'))
+    return min(dev_threads, base_threads) > 1
+
 def test_is_time_odds(test):
     return test.dev_time_control != test.base_time_control
 
@@ -381,6 +387,7 @@ register.filter('workload_pretty_name', workload_pretty_name)
 register.filter('git_diff_text', git_diff_text)
 
 register.filter('test_is_smp_odds'  , test_is_smp_odds  )
+register.filter('test_is_smp'       , test_is_smp       )
 register.filter('test_is_time_odds' , test_is_time_odds )
 register.filter('test_is_fischer'   , test_is_fischer   )
 

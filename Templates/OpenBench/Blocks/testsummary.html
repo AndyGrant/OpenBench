@@ -1,16 +1,21 @@
 {% load mytags %}
-<td class="test-author"><a href="/user/{{test.author}}">{{test.author|capfirst|slice:":6"}}</a></td>
-<td class="test-engine">{{test.dev_engine}}</td>
+<td class="test-owner">
+    <div class="owner-author"><a href="/user/{{test.author}}">{{test.author|capfirst|slice:":6"}}</a></div>
+    <div class="owner-engine">{{test.dev_engine}}</div>
+</td>
 <td class="test-name">
     <a href="{{test|workload_url}}">{{test|prettyDevName}}</a>
-    {% if test.error %} <span style="color: red; cursor: pointer" title="Crash or illegal move">*</span> {% endif %}
-    {% if test|test_is_fischer %} <span style="color: green; cursor: pointer" title="Fischer random chess">*</span> {% endif %}
 </td>
-<td class="test-diff textcenter"><a href="{{test|gitDiffLink}}">diff</a></td>
+<td class="test-diff test-flags">
+    {% if test.error %}<span class="test-flag flag-crash" title="Crash or illegal move">crash</span>{% endif %}
+    {% if test|test_is_time_odds %}<span class="test-flag flag-odds" title="Dev and base run different time controls">time odds</span>{% endif %}
+    {% if test|test_is_smp %}<span class="test-flag flag-smp" title="Both sides run multiple threads">smp</span>{% endif %}
+    {% if test|test_is_smp_odds %}<span class="test-flag flag-odds" title="Dev and base run different thread counts">smp odds</span>{% endif %}
+    {% if test|test_is_fischer %}<span class="test-flag flag-frc" title="Fischer random chess">frc</span>{% endif %}
+    <a class="test-diff-link" href="{{test|gitDiffLink}}">diff</a>
+</td>
 <td class="test-tc">
     {{test.dev_time_control}}
-    {% if test|test_is_time_odds %} <span style="color: yellow; cursor: pointer" title="Time odds">*</span> {% endif %}
-    {% if test|test_is_smp_odds %} <span style="color: orange; cursor: pointer" title="Thread odds">*</span> {% endif %}
 </td>
 <td class='statblock statblock-{{test|testResultColour}}'><strong>{{test|shortStatBlock|linebreaksbr}}</strong></td>
 <td class="test-info"><div>{{test.info}}</div></td>
