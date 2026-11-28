@@ -40,6 +40,9 @@ function populate_results(results) {
         // Highlight active rows
         if (result.active) tr.classList.add('active-highlight');
 
+        // Highlight machines that lost games on time, or crashed
+        if (result.timeloss > 0 || result.crashes > 0) tr.classList.add('result-bad');
+
         // Collapse the trinomial won/lost/drawn into the pentanomial tuple and
         // its pair count, mirroring the aggregate summary tables above
         const penta = [result.LL, result.LD, result.DD, result.DW, result.WW];
