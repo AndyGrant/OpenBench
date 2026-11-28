@@ -21,6 +21,9 @@
 
     <div class="workload-container">
 
+    <!-- Config panel and actions share one non-wrapping row -->
+    <div class="workload-top">
+
     <div id="config" style="display: block; overflow-x: auto;">
         <table class="test-config left-align wrappable" style="table-layout: auto; width: 100%;">
 
@@ -53,14 +56,14 @@
                 <tr><td class="td-label">Opening Book</td><td><a>{{workload.book_name}}</a></td></tr>
             {% endif %}
 
-            <tr><td class="td-label">ISA Regex</td><td>{{workload.isa_regex}}</td></tr>
-            <tr><td class="td-label">Microarch Regex</td><td>{{workload.uarch_regex}}</td></tr>
             <tr><td class="td-label">Upload PGNs</td><td>{{workload.upload_pgns}}</td></tr>
             <tr><td class="td-label">Syzygy WDL</td><td>{{workload.syzygy_wdl}}</td></tr>
             <tr><td class="td-label">Syzygy ADJ.</td><td>{{workload.syzygy_adj}}</td></tr>
             <tr><td class="td-label">Win ADJ.</td><td>{{workload.win_adj}}</td></tr>
             <tr><td class="td-label">Draw ADJ.</td><td>{{workload.draw_adj}}</td></tr>
             <tr><td class="td-label">Scaling</td><td>{{workload.scale_method}} {{workload.scale_nps}} NPS</td></tr>
+            <tr><td class="td-label">ISA Regex</td><td>{{workload.isa_regex}}</td></tr>
+            <tr><td class="td-label">μ-arch Regex</td><td>{{workload.uarch_regex}}</td></tr>
 
             {% if type == "TUNE" %}
                 <tr><td class="td-label">Alpha</td><td>{{workload.spsa_run.alpha}}</td></tr>
@@ -157,11 +160,11 @@
 
         <!-- Elo, (SPRT/LRR if SPRT, otherwise CONF), Games -->
         {% if type == "TEST" %}
-            <pre class="long-statblock" id="long-statblock">{{workload|longStatBlock|linebreaksbr}}</pre>
+            <pre class="long-statblock" id="long-statblock">{{workload|longStatBlockHTML}}</pre>
         {% elif type == "TUNE" %}
-            <pre class="long-statblock" id="long-statblock">{{workload|shortStatBlock|linebreaksbr}}</pre>
+            <pre class="long-statblock" id="long-statblock">{{workload|shortStatBlockHTML}}</pre>
         {% elif type == "DATAGEN" %}
-            <pre class="long-statblock" id="long-statblock">{{workload|longStatBlock|linebreaksbr}}</pre>
+            <pre class="long-statblock" id="long-statblock">{{workload|longStatBlockHTML}}</pre>
         {% endif %}
 
         <!-- Forum to modify the Priority, Throughput, or (Tests only) Workload Size -->
@@ -201,6 +204,8 @@
                 </div>
             </div>
         </form>
+    </div>
+
     </div>
 
     <!-- SPSA Paramater Summary, for Tunes -->

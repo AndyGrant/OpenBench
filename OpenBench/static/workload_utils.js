@@ -18,8 +18,8 @@ function copy_text(text) {
 
 function copy_text_from_element(element_id, keep_url) {
 
-    var text = document.getElementById(element_id).innerHTML;
-    text = text.replace(/<br>/g, "\n");
+    // innerText, so the span markup used for colouring is not copied
+    var text = document.getElementById(element_id).innerText;
 
     if (keep_url)
         text += "\n" + window.location.href;

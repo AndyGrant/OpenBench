@@ -8,6 +8,7 @@ body {
     --color1: #222222;
     --color2: #2D2D2D;
     --color3: #3B3B3B;
+    --color4: #282828;
 
     --color-font1: #DBDEE1;
     --color-font2: #949BA4;
@@ -305,11 +306,18 @@ body, html, main{
 /* Long StatBlock which we can copy */
 
 #content .long-statblock {
-    background-color: var(--color3);
-    color: var(--color-font2);
-    border-radius: 4px;
+    background-color: var(--color4);
+    color: var(--color-font1);
+    border: 1px solid var(--color3);
+    border-radius: 6px;
     padding: 0.50rem 0.75rem;
 }
+
+/* Stat block: coloured labels, white figures against grey supporting text */
+#content .sb-label { color: #8BBAD6; }
+#content .sb-value { color: var(--color-font1); }
+#content .sb-dim   { color: var(--color-font2); }
+#content .sb-unit  { color: #6D737A; }
 
 /* Test Views */
 
@@ -329,12 +337,33 @@ body, html, main{
     overflow-wrap: break-word;
 }
 
+/* Config and actions sit side by side in a row that never wraps, so the config
+   panel is only as wide as its contents and shrinks (wrapping its values)
+   rather than pushing the actions column below it. */
+#content .workload-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+}
+
+#content .workload-top {
+    display: flex;
+    flex: 0 0 100%;
+    align-items: flex-start;
+}
+
 #content #config {
-    float: left;
+    flex: 0 1 auto;
+    box-sizing: border-box;
+    min-width: 0;
+    background-color: var(--color4);
+    border: 1px solid var(--color3);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
 }
 
 #content #actions {
-    float: left;
+    flex: 0 0 auto;
 }
 
 #content #results {
@@ -343,11 +372,22 @@ body, html, main{
 }
 
 #content .test-config {
-    font-size: 1.0rem;
+    font-size: 0.9rem;
 }
 
 #content .test-config .td-label {
+    color: var(--color-font2);
+    white-space: nowrap;
+    width: 1%;
+    padding-right: 0.95rem;
+}
+
+#content .test-config td {
+    border-bottom: none;
     color: var(--color-font1);
+    vertical-align: top;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 /* ??? */
@@ -493,9 +533,15 @@ td pre {
     }
 
     /* Test Views */
-    .workload-container {
+    #content .workload-container {
         display: flex;
         flex-direction: column;
+        align-items: stretch;
+    }
+
+    #content .workload-top {
+        flex-direction: column;
+        align-items: stretch;
     }
 
     #content #actions {

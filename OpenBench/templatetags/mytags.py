@@ -19,6 +19,7 @@
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 import django
+import html
 import re
 
 import OpenBench.config
@@ -26,6 +27,8 @@ import OpenBench.models
 import OpenBench.spsa_utils
 import OpenBench.stats
 import OpenBench.utils
+
+from django.utils.safestring import mark_safe
 
 def oneDigitPrecision(value):
     try:
@@ -116,6 +119,90 @@ def longStatBlock(test):
         lines.append('Penta | [%d, %d, %d, %d, %d]' % test.as_penta())
 
     return '\n'.join(lines)
+
+## Stat blocks as HTML, for the workload page. The text is identical to
+## longStatBlock() / shortStatBlock(), so innerText copies the same thing as
+## before, but each piece is wrapped in a span so the stylesheet can colour the
+## labels, the figures, and the supporting text separately.
+
+def _sb(css_class, text):
+    return '<span class="%s">%s</span>' % (css_class, html.escape(text))
+
+def _sb_row(label, body):
+    return _sb('sb-label', '%-5s' % (label)) + _sb('sb-dim', ' | ') + body
+
+def _sb_pairs(prefix, pairs):
+    # "N: 100 W: 30 ..." -- unit-toned names followed by value-toned figures
+    return ''.join(_sb('sb-unit', '%s%s: ' % (' ' if i or prefix else '', name))
+                 + _sb('sb-value', '%d' % (value)) for i, (name, value) in enumerate(pairs))
+
+def longStatBlockHTML(test):
+
+    assert test.test_mode != 'SPSA'
+
+    threads     = int(OpenBench.utils.extract_option(test.dev_options, 'Threads'))
+    hashmb      = int(OpenBench.utils.extract_option(test.dev_options, 'Hash'))
+    timecontrol = test.dev_time_control + ['s', '']['=' in test.dev_time_control]
+    type_text   = 'SPRT' if test.test_mode == 'SPRT' else 'Conf'
+
+    lower, elo, upper = OpenBench.stats.Elo(test.results())
+
+    lines = [
+        _sb_row('Elo',
+            _sb('sb-value', '%0.2f' % (elo))
+          + _sb('sb-dim'  , ' +- ')
+          + _sb('sb-value', '%0.2f' % (max(upper - elo, elo - lower)))
+          + _sb('sb-unit' , ' (95%)')),
+
+        _sb_row(type_text,
+            _sb('sb-value', timecontrol)
+          + _sb('sb-unit' , ' Threads=') + _sb('sb-value', '%d' % (threads))
+          + _sb('sb-unit' , ' Hash=')    + _sb('sb-value', '%d' % (hashmb))
+          + _sb('sb-unit' , 'MB')),
+    ]
+
+    if test.test_mode == 'SPRT':
+        lines.append(_sb_row('LLR',
+            _sb('sb-value', '%0.2f' % (test.currentllr))
+          + _sb('sb-dim'  , ' (%0.2f, %0.2f)' % (test.lowerllr, test.upperllr))
+          + _sb('sb-dim'  , ' [%0.2f, %0.2f]' % (test.elolower, test.eloupper))))
+
+    games, wins, losses, draws = test.as_nwld()
+    lines.append(_sb_row('Games', _sb_pairs('', [('N', games), ('W', wins), ('L', losses), ('D', draws)])))
+
+    if test.use_penta:
+        penta = _sb('sb-dim', '[')
+        for i, value in enumerate(test.as_penta()):
+            if i: penta += _sb('sb-dim', ', ')
+            penta += _sb('sb-value', '%d' % (value))
+        lines.append(_sb_row('Penta', penta + _sb('sb-dim', ']')))
+
+    return mark_safe('\n'.join(lines))
+
+def shortStatBlockHTML(test):
+
+    # Only tunes get the coloured treatment; anything else is the plain text
+    if test.test_mode != 'SPSA':
+        return shortStatBlock(test)
+
+    spsa_run = test.spsa_run # Avoid extra database accesses
+
+    lines = [
+        _sb('sb-label', 'Tuning ') + _sb('sb-value', '%d' % (spsa_run.parameters.count()))
+      + _sb('sb-label', ' Parameters'),
+
+        _sb('sb-value', '%d' % (test.games / (2 * spsa_run.pairs_per)))
+      + _sb('sb-dim'  , '/')
+      + _sb('sb-value', '%d' % (spsa_run.iterations))
+      + _sb('sb-label', ' Iterations'),
+
+        _sb('sb-value', '%d' % (test.games))
+      + _sb('sb-dim'  , '/')
+      + _sb('sb-value', '%d' % (2 * spsa_run.iterations * spsa_run.pairs_per))
+      + _sb('sb-label', ' Games Played'),
+    ]
+
+    return mark_safe('\n'.join(lines))
 
 def testResultColour(test):
 
@@ -210,6 +297,8 @@ register.filter('twoDigitPrecision', twoDigitPrecision)
 register.filter('gitDiffLink', gitDiffLink)
 register.filter('shortStatBlock', shortStatBlock)
 register.filter('longStatBlock', longStatBlock)
+register.filter('shortStatBlockHTML', shortStatBlockHTML)
+register.filter('longStatBlockHTML', longStatBlockHTML)
 register.filter('testResultColour', testResultColour)
 register.filter('sumAttributes', sumAttributes)
 register.filter('insertCommas', insertCommas)
