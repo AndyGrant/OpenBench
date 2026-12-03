@@ -491,7 +491,7 @@ td pre {
 }
 
 #content .stripes tr.result-bad:not(.table-header) {
-    background-color: #FA8E8E;
+    background-image: linear-gradient(rgba(194, 87, 91, 0.16), rgba(194, 87, 91, 0.16));
 }
 
 #content .active-highlight {
