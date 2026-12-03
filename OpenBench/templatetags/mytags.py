@@ -355,6 +355,10 @@ def git_diff_text(workload, N=24):
     dev_name = workload.dev.name
     dev_name = dev_name[:N] + '...' if len(dev_name) > N else dev_name
 
+    # Tunes have the same dev and base, so only show the one branch
+    if workload.test_mode == 'SPSA':
+        return dev_name
+
     base_name = workload.base.name
     base_name = base_name[:N] + '...' if len(base_name) > N else base_name
 
