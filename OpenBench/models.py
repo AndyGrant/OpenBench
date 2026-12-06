@@ -25,7 +25,7 @@ import zstandard
 
 from django.db.models import CharField, IntegerField, BigIntegerField, BooleanField, FloatField
 from django.db.models import JSONField, ForeignKey, DateTimeField, OneToOneField
-from django.db.models import CASCADE, PROTECT, Model, TextChoices
+from django.db.models import CASCADE, PROTECT, SET_NULL, Model, TextChoices
 from django.contrib.auth.models import User
 
 from OpenSite.settings import MEDIA_ROOT
@@ -68,6 +68,9 @@ class EngineConfig(Model):
 
     # { 'test_presets' : {...}, 'tune_presets' : {...}, 'datagen_presets' : {...} }
     presets = JSONField(default=dict, blank=True)
+
+    # May change the Engine's global presets, which are the ones with no owner
+    owner = ForeignKey(User, SET_NULL, null=True, blank=True, related_name='owned_engines')
 
     def __str__(self):
         return self.name

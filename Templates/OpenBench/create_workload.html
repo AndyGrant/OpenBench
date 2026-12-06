@@ -78,10 +78,10 @@
                     <label for="dev_network" > {{dev_text}} Network </label> <select id="dev_network" name="dev_network"></select>
                 </div>
                 <div class="row">
-                    <label for="dev_options"> {{dev_text}} Options </label> <input id="dev_options" name="dev_options">
+                    <label for="dev_options"> {{dev_text}} Options </label> <input value="Threads=1 Hash=16" id="dev_options" name="dev_options">
                 </div>
                 <div class="row">
-                    <label for="dev_time_control"> {{dev_text}} Time </label> <input id="dev_time_control" name="dev_time_control">
+                    <label for="dev_time_control"> {{dev_text}} Time </label> <input value="10.0+0.1" id="dev_time_control" name="dev_time_control">
                 </div>
 
                 {% if workload == "TEST" or workload == "DATAGEN" %}
@@ -98,16 +98,10 @@
                         <label for="base_network"> Base Network </label> <select id="base_network" name="base_network"></select>
                     </div>
                     <div class="row">
-                        <label for="base_options"> Base Options </label> <input id="base_options" name="base_options">
+                        <label for="base_options"> Base Options </label> <input value="Threads=1 Hash=16" id="base_options" name="base_options">
                     </div>
                     <div class="row">
-                        <label for="base_time_control" > Base Time </label> <input id="base_time_control" name="base_time_control">
-                    </div>
-
-                    <h3> Information </h3>
-
-                    <div class="row">
-                        <label for="info"> Info </label> <textarea id="info" name="info" rows="4"></textarea>
+                        <label for="base_time_control" > Base Time </label> <input value="10.0+0.1" id="base_time_control" name="base_time_control">
                     </div>
 
                 {% elif workload == "TUNE" %}
@@ -128,12 +122,6 @@
                             <option selected value="SINGLE"> Single </option>
                             <option value="MULTIPLE"> Multiple </option>
                         </select>
-                    </div>
-
-                    <h3> Information </h3>
-
-                    <div class="row">
-                        <label for="info"> Info </label> <textarea id="info" name="info" rows="4"></textarea>
                     </div>
 
                     <h3> SPSA Input </h3>
@@ -161,15 +149,15 @@
                     </div>
 
                     <div class="row">
-                        <label for="test_bounds"> Bounds </label> <input id="test_bounds" name="test_bounds">
+                        <label for="test_bounds"> Bounds </label> <input value="[0.00, 2.00]" id="test_bounds" name="test_bounds">
                     </div>
 
                     <div class="row">
-                        <label for="test_confidence"> Confidence </label> <input id="test_confidence" name="test_confidence">
+                        <label for="test_confidence"> Confidence </label> <input value="[0.05, 0.05]" id="test_confidence" name="test_confidence">
                     </div>
 
                     <div class="row">
-                        <label for="test_max_games"> Max Games </label> <input id="test_max_games" name="test_max_games">
+                        <label for="test_max_games"> Max Games </label> <input value="N/A" id="test_max_games" name="test_max_games">
                     </div>
 
                 {% elif workload == "TUNE" %}
@@ -197,7 +185,7 @@
                     <h3> Datagen Settings </h3>
 
                     <div class="row">
-                        <label for="datagen_max_games"> Max Games </label> <input id="datagen_max_games" name="datagen_max_games">
+                        <label for="datagen_max_games"> Max Games </label> <input value="16000" id="datagen_max_games" name="datagen_max_games">
                     </div>
 
                     <div class="row">
@@ -249,7 +237,7 @@
 
                 {% if workload == "TEST" or workload == "DATAGEN" %}
                     <div class="row">
-                        <label for="workload_size"> Workload Size </label> <input id="workload_size" name="workload_size">
+                        <label for="workload_size"> Workload Size </label> <input value="16" id="workload_size" name="workload_size">
                     </div>
                 {% endif %}
 
@@ -263,6 +251,12 @@
                         <option value="4-MAN"> 4-Man </option>
                         <option value="3-MAN"> 3-Man </option>
                     </select>
+                </div>
+
+                <h3> Information </h3>
+
+                <div class="row">
+                    <label for="info"> Info </label> <textarea id="info" name="info" rows="2"></textarea>
                 </div>
 
                 <h3 class="collapsible collapsed"> Machine Settings </h3>
@@ -293,10 +287,10 @@
                     </select>
                 </div>
                 <div class="row">
-                    <label for="win_adj"> Win ADJ. </label> <input id="win_adj" name="win_adj">
+                    <label for="win_adj"> Win ADJ. </label> <input value="movecount=5 score=300" id="win_adj" name="win_adj">
                 </div>
                 <div class="row">
-                    <label for="draw_adj"> Draw ADJ. </label> <input id="draw_adj" name="draw_adj">
+                    <label for="draw_adj"> Draw ADJ. </label> <input value="movenumber=32 movecount=6 score=8" id="draw_adj" name="draw_adj">
                 </div>
 
                 <h3 class="collapsible collapsed"> Scaling Settings </h3>
@@ -326,6 +320,7 @@
             <div id="test-mode-buttons">
                 <!-- Generated based on the selected Engine -->
             </div>
+            <div id="preset-edit-controls" class="preset-edit-controls"></div>
         </div>
     </div>
 

@@ -222,6 +222,79 @@ body, html, main{
     background-color: #046c52;
 }
 
+#content .btn-preset-user {
+    background-color: #1f5f8b;
+}
+
+#content .btn-preset-user:hover {
+    background-color: #2c86c2;
+}
+
+#content .out-of-scope {
+    opacity: 0.35;
+}
+
+#content .btn-empty {
+    background-color: #3a3f47;
+    cursor: default;
+}
+
+#content .btn-edit {
+    background-color: #384A5F;
+    min-width: 96px;
+    margin-left: 4px;
+}
+
+#content .btn-edit.btn-preset {
+    background-color: #046c52;
+}
+
+#content .btn-edit.btn-preset-user {
+    background-color: #1f5f8b;
+}
+
+#content .btn-edit:hover:enabled {
+    filter: brightness(1.2);
+}
+
+#content .btn-edit:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+#content .preset-edit-controls {
+    display: flex;
+    justify-content: flex-end;
+}
+
+#content .preset-slot {
+    position: relative;
+    cursor: grab;
+}
+
+#content .preset-slot > button:first-child {
+    cursor: grab;
+}
+
+#content .preset-delete {
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    line-height: 20px;
+    border: none;
+    border-radius: 50%;
+    background-color: #74261E;
+    color: var(--color-font1);
+    cursor: pointer;
+}
+
+#content .preset-delete:hover {
+    background-color: #8E3D28;
+}
+
 #content .btn-yellow {
     background-color: #7A4E09;
 }

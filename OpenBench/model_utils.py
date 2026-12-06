@@ -1,3 +1,5 @@
+import OpenBench.presets
+
 from OpenBench.models import *
 
 from django.core.files.storage import FileSystemStorage
@@ -9,7 +11,7 @@ def network_to_dict(network):
 def engine_to_dict(engine):
     return { 'id': engine.id, **model_to_dict(engine, exclude=['id']) }
 
-def engine_config_to_dict(config):
+def engine_config_to_dict(config, user_id=None):
 
     # Matches the shape of the Engines/<name>.json files these replaced
     return {
@@ -17,7 +19,7 @@ def engine_config_to_dict(config):
         'nps'     : config.nps,
         'source'  : config.source,
         'build'   : config.build(),
-        **config.presets,
+        **OpenBench.presets.visible_presets(config.presets, user_id),
     }
 
 def workload_to_dict(workload):

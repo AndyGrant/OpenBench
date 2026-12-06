@@ -87,6 +87,9 @@ urlpatterns = [
     # Nice endpoints, which can be hit from the website or with credentials cleanly
     path(r'api/config/', views.api_configs),
     path(r'api/config/<str:engine>/', views.api_configs),
+    path(r'api/presets/<str:engine>/', views.api_presets),
+    path(r'api/presets/<str:engine>/<str:preset_type>/', views.api_presets),
+    path(r'api/presets/<str:engine>/<str:preset_type>/<str:action>/', views.api_presets),
     path(r'api/networks/<str:engine>/', views.api_networks),
     path(r'api/networks/<str:engine>/<str:identifier>/', views.api_network_download),
     path(r'api/networks/<str:engine>/<str:identifier>/compressed/', views.api_network_download, { 'compressed' : True }),

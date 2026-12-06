@@ -18,7 +18,7 @@
 #                                                                             #
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-import csv, io, os, json, secrets
+import csv, io, os, re, json, secrets
 
 import django.http
 import django.shortcuts
@@ -26,6 +26,7 @@ import django.contrib.auth
 
 import OpenBench.config
 import OpenBench.model_utils
+import OpenBench.presets
 import OpenBench.spsa_utils
 import OpenBench.utils
 
@@ -646,10 +647,16 @@ def manage_engines(request, name=None, action=None):
 
     # Anyone may view a single Engine, but only Managers may change one
     if not action:
+
+        # Managers see every preset, since saving the form replaces them all
+        shown_presets = config.presets if can_manage else OpenBench.presets.visible_presets(
+            config.presets, request.user.id if request.user.is_authenticated else None)
+
         data = {
             'engine_config'     : config,
             'can_manage'        : can_manage,
-            'presets'           : json.dumps(config.presets, indent=4),
+            'presets'           : json.dumps(shown_presets, indent=4),
+            'users'             : User.objects.order_by('username'),
         }
         return render(request, 'manage_engine.html', data)
 
@@ -973,9 +980,44 @@ def api_configs(request, engine=None):
         return api_response({ 'engines' : engines, 'books' : books })
 
     if (config := EngineConfig.objects.filter(name=engine).first()):
-        return api_response(OpenBench.model_utils.engine_config_to_dict(config))
+        user_id = request.user.id if request.user.is_authenticated else None
+        return api_response(OpenBench.model_utils.engine_config_to_dict(config, user_id))
 
     return api_response({ 'error' : 'Engine not found. Check /api/config/ for a full list' })
+
+@csrf_exempt
+def api_presets(request, engine, preset_type=None, action=None):
+
+    # GET  api/presets/<engine>/                 -> every type of preset, in order
+    # GET  api/presets/<engine>/<type>/          -> just the one type
+    # POST api/presets/<engine>/<type>/          -> save a preset
+    # POST api/presets/<engine>/<type>/order/    -> reorder and delete presets
+    #
+    # The <type> is one of test, tune, or datagen. Writes come from the workload
+    # page, and so require a login and a CSRF token. See OpenBench/presets.py
+
+    try:
+
+        if request.method == 'GET':
+
+            if not api_authenticate(request):
+                raise OpenBench.presets.PresetError('API requires authentication for this server', 403)
+
+            user_id = request.user.id if request.user.is_authenticated else None
+            return api_response(OpenBench.presets.read_presets(engine, preset_type, user_id))
+
+        if request.method != 'POST':
+            raise OpenBench.presets.PresetError('Unsupported request', 405)
+
+        profile = Profile.objects.filter(user=request.user).first() if request.user.is_authenticated else None
+        if not profile or not profile.enabled:
+            raise OpenBench.presets.PresetError('Only enabled users can change presets', 403)
+
+        return api_response(OpenBench.presets.write_presets(
+            engine, preset_type, action, request.body, request.user, has_manage_permissions(request)))
+
+    except OpenBench.presets.PresetError as error:
+        return JsonResponse({ 'error' : error.message }, status=error.status)
 
 @csrf_exempt
 def api_networks(request, engine):

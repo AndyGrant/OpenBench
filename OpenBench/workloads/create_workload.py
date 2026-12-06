@@ -36,6 +36,7 @@ import requests
 from django.db import transaction
 
 import OpenBench.model_utils
+import OpenBench.presets
 import OpenBench.spsa_utils
 import OpenBench.utils
 import OpenBench.views
@@ -59,7 +60,8 @@ def create_workload(request, workload_type):
 
     if request.method == 'GET':
 
-        engines = EngineConfig.objects.filter(enabled=True).order_by('name')
+        engines    = EngineConfig.objects.filter(enabled=True).order_by('name')
+        is_manager = OpenBench.views.has_manage_permissions(request)
 
         data = {
             'networks' : list(Network.objects.all().values()),
@@ -72,7 +74,10 @@ def create_workload(request, workload_type):
 
             # The presets, nps and source are all applied by create_workload.js
             'engine_configs' : {
-                engine.name : OpenBench.model_utils.engine_config_to_dict(engine)
+                engine.name : {
+                    **OpenBench.model_utils.engine_config_to_dict(engine, request.user.id),
+                    'can_edit_global' : OpenBench.presets.can_edit_global(engine, request.user, is_manager),
+                }
                 for engine in engines
             },
         }

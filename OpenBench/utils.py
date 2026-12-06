@@ -39,7 +39,8 @@ from wsgiref.util import FileWrapper
 
 from OpenSite.settings import MEDIA_ROOT, PROJECT_PATH
 
-from OpenBench.config import OPENBENCH_CONFIG, PRESET_TYPES, verify_engine_presets
+from OpenBench.config import OPENBENCH_CONFIG
+from OpenBench.presets import PRESET_TYPES, verify_engine_presets
 from OpenBench.models import *
 from OpenBench.stats import TrinomialSPRT, PentanomialSPRT
 
@@ -466,7 +467,7 @@ def engine_verify(request, name):
 def engine_fields(request):
 
     # Presets are only offered when editing. A new Engine starts off blank
-    blank   = { x : { 'default' : {} } for x in PRESET_TYPES }
+    blank   = { x : {} for x in PRESET_TYPES }
     presets = json.loads(request.POST['presets']) if 'presets' in request.POST else blank
 
     return {
@@ -479,6 +480,7 @@ def engine_fields(request):
         'build_cpuflags'  : request.POST['build_cpuflags'],
         'build_systems'   : request.POST['build_systems'],
         'presets'         : presets,
+        'owner'           : User.objects.filter(username=request.POST.get('owner', '')).first(),
     }
 
 def engine_create(request, name):

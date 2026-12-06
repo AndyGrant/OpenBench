@@ -70,6 +70,16 @@
                     <input id="build_systems" name="build_systems" value="{{engine_config.build_systems}}" {% if not can_manage %}readonly{% endif %}>
                 </div>
 
+                <div class="row">
+                    <label for="owner"> Owner </label>
+                    <select id="owner" name="owner" {% if not can_manage %}disabled{% endif %}>
+                        <option value=""> None </option>
+                        {% for user in users %}
+                            <option value="{{ user.username }}" {% if user.id == engine_config.owner_id %}selected{% endif %}>{{ user.username }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
                 <h3> Presets </h3>
 
                 <div class="row">
