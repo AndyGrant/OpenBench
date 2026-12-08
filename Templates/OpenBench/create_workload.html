@@ -18,6 +18,7 @@
         document.addEventListener(
             'DOMContentLoaded', function () {
                 change_engine('{{ profile.engine }}', 'dev', '{{workload}}');
+                apply_first_preset();
                 enforce_default_text('dev_repo', 'https://github.com/');
                 enforce_default_text('base_repo', 'https://github.com/');
                 init_collapsible_sections();

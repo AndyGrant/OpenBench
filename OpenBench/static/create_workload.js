@@ -174,7 +174,20 @@ function preset_names(scope) {
         .sort((a, b) => (index(a) - index(b)) || a.localeCompare(b));
 }
 
+function all_preset_names() {
+    return preset_names('global').concat(preset_names('user')); // The order of the buttons
+}
+
 // ---- Applying presets --------------------------------------------------------
+
+function apply_first_preset() {
+
+    // Run when the page opens, so that the form starts off filled in
+    const names = all_preset_names();
+
+    if (names.length)
+        apply_preset(names[0]);
+}
 
 function apply_preset(name) {
 
