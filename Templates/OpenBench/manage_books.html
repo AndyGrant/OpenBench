@@ -37,9 +37,9 @@
         <tr class="table-header">
             <th>Name</th>
             <th>Source</th>
-            <th></th>
-            <th></th>
-            <th></th>
+            <th class="icon-cell"></th>
+            <th class="icon-cell"></th>
+            <th class="icon-cell"></th>
         </tr>
 
         {% for book in books %}
@@ -47,7 +47,7 @@
                 <td>{{book.name}}</td>
                 <td><a href="{{book.source}}">{{book.source|removePrefix:"https://raw.githubusercontent.com/"}}</a></td>
 
-                <td style="text-align: center">
+                <td class="icon-cell">
                     {% if book.enabled %}
                         <i class="fa-solid fa-check" style="color: #308030;"></i>
                     {% else %}
@@ -55,13 +55,13 @@
                     {% endif %}
                 </td>
 
-                <td>
+                <td class="icon-cell">
                     <a href="/manage/books/{{book.name}}/">
                         <i class="fa-solid fa-pen-to-square" style="color: grey;"></i>
                     </a>
                 </td>
 
-                <td>
+                <td class="icon-cell">
                     {% if can_manage %}
                         <a onclick="return confirm('YOU ARE DELETING THIS BOOK FOREVER')"
                             href="/manage/books/{{book.name}}/delete/">
