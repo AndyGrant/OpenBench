@@ -500,6 +500,8 @@ body, html, main{
 
 #content #actions {
     flex: 0 0 auto;
+    box-sizing: border-box;
+    min-width: min(325px, 100%);
 }
 
 #content #results {
