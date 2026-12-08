@@ -56,7 +56,7 @@ if __name__ == '__main__':
     p.add_argument('--password', help='Prompted for, twice, if not provided')
     p.add_argument('--enabled', action='store_true', help='Set Profile.enabled')
     p.add_argument('--approver', action='store_true', help='Set Profile.approver')
-    p.add_argument('--superuser', action='store_true', help='Set is_superuser and is_staff on the Django User')
+    p.add_argument('--superuser', action='store_true', help='Make the Profile a superuser, and the Django User an admin of /admin/')
     args = p.parse_args()
 
     # Same restrictions as the registration page
@@ -71,8 +71,9 @@ if __name__ == '__main__':
         sys.exit('Password may not be empty')
 
     user = User.objects.create_user(args.username, args.email, password)
-    Profile.objects.create(user=user, enabled=args.enabled, approver=args.approver)
+    Profile.objects.create(user=user, enabled=args.enabled, approver=args.approver, superuser=args.superuser)
 
+    # The Django flags are only for the /admin/ site, which OpenBench does not consult
     if args.superuser:
         user.is_superuser = True
         user.is_staff     = True

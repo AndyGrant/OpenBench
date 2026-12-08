@@ -584,7 +584,7 @@ def network_form(request):
 
 def has_manage_permissions(request):
     profile = Profile.objects.filter(user=request.user).first() if request.user.is_authenticated else None
-    return bool(profile and (profile.superuser or profile.user.is_superuser))
+    return bool(profile and profile.superuser)
 
 def manage(request):
     return redirect(request, '/manage/books/')
