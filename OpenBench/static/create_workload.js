@@ -189,12 +189,16 @@ function apply_first_preset() {
         apply_preset(names[0]);
 }
 
+// Index and owner only organize the buttons. The Dev Branch is specific to the
+// work at hand, so a preset must never overwrite what the User has typed in
+const PRESET_NEVER_APPLIED = ['index', 'owner', 'dev_branch'];
+
 function apply_preset(name) {
 
     const settings = get_presets()[name];
 
     for (const option in settings)
-        if (option != 'index' && option != 'owner') // Only used to organize the buttons
+        if (!PRESET_NEVER_APPLIED.includes(option))
             set_option(option, settings[option]);
 
     // For cross-engine tests, keep the original Hash/Threads, but
@@ -258,7 +262,7 @@ function collect_current_settings() {
     let settings = {};
 
     for (const element of document.querySelectorAll('#content form input[id], #content form select[id], #content form textarea[id]'))
-        if (element.value != 'N/A')
+        if (element.value != 'N/A' && element.id != 'dev_branch')
             settings[element.id] = element.value;
 
     return settings;
