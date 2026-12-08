@@ -177,6 +177,10 @@ def fetch_result_summaries(workload):
             'dev_nps_scaled'  : compute_nps(nps_stats[key][0], nps_stats[key][2]),
             'base_nps'        : compute_nps(nps_stats[key][3], nps_stats[key][4]),
             'base_nps_scaled' : compute_nps(nps_stats[key][3], nps_stats[key][5]),
+            'dev_nodes'       : nps_stats[key][0],
+            'dev_time'        : nps_stats[key][1],
+            'base_nodes'      : nps_stats[key][3],
+            'base_time'       : nps_stats[key][4],
         } for key, penta in bucket.items()]
         return sorted(rows, key=lambda row: row['pairs'], reverse=True)
 

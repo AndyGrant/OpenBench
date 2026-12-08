@@ -158,6 +158,13 @@
             </div>
         {% endif %}
 
+        <!-- Copies a per CPU / ISA / UARCH speed report, from /api/workload/{{workload.id}}/summary/ -->
+        {% if type == "TEST" or type == "DATAGEN" %}
+            <div class="anchor-container">
+                <a class="mt-1 anchorbutton btn-blue" onclick="copy_speed_report({{workload.id}})">Copy Speed Report</a>
+            </div>
+        {% endif %}
+
         <!-- Elo, (SPRT/LRR if SPRT, otherwise CONF), Games -->
         {% if type == "TEST" %}
             <pre class="long-statblock" id="long-statblock">{{workload|longStatBlockHTML}}</pre>
