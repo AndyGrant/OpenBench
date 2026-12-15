@@ -18,11 +18,12 @@
 #                                                                           #
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-# Microarchitecture detection, from family/model in /proc/cpuinfo. Only AMD Zen
-# and Intel chips new enough to have AVX2 (Haswell and later), on Linux, are
-# detected; anything else returns 'Unknown'
+# Microarchitecture detection, from family/model in /proc/cpuinfo on Linux, or
+# from platform.processor() on Windows. Only AMD Zen and Intel chips new enough
+# to have AVX2 (Haswell and later) are detected; anything else returns 'Unknown'
 
 import platform
+import re
 import traceback
 
 # Every name detect_uarch() can return
@@ -50,6 +51,20 @@ def read_cpuinfo():
         info[key.strip()] = value.strip()
 
     return info
+
+def read_windows_cpuinfo():
+
+    # platform.processor() looks like 'Intel64 Family 6 Model 183 Stepping 1,
+    # GenuineIntel'. There are no flags, so only the model tables apply.
+    text  = platform.processor()
+    match = re.search(r'Family (\d+) Model (\d+)', text)
+
+    return {
+        'vendor_id'  : text.split(',')[-1].strip(),
+        'cpu family' : match.group(1),
+        'model'      : match.group(2),
+        'flags'      : '',
+    }
 
 def detect_zen(family, model, flags):
 
@@ -146,10 +161,13 @@ def detect_intel(family, model, flags):
 
 def lookup_uarch():
 
-    if platform.system() != 'Linux':
+    if platform.system() == 'Linux':
+        info = read_cpuinfo()
+    elif platform.system() == 'Windows':
+        info = read_windows_cpuinfo()
+    else:
         return 'Unknown'
 
-    info   = read_cpuinfo()
     family = int(info['cpu family'])
     model  = int(info['model'])
     flags  = info['flags'].split()
