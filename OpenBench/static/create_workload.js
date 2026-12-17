@@ -187,6 +187,11 @@ function apply_first_preset() {
 
     if (names.length)
         apply_preset(names[0]);
+
+    // What the form opens with is the baseline that init_collapsible_sections()
+    // compares against, so the preset's own values do not open a section
+    for (const input of document.querySelectorAll('#content .form [data-default]'))
+        input.dataset.default = input.value;
 }
 
 // Index and owner only organize the buttons. The Dev Branch is specific to the
@@ -499,6 +504,7 @@ function init_collapsible_sections() {
     // Hidden inputs are still submitted with the form. A collapsed section is
     // opened if one of its inputs, marked with a data-default, no longer holds
     // that default, e.g. a value the browser restored after navigating back.
+    // The defaults are updated by apply_first_preset() to what the form opens with.
 
     function apply(heading) {
         var hide = heading.classList.contains('collapsed');
