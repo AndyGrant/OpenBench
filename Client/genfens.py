@@ -44,12 +44,14 @@ import utils
 
 def genfens_required_openings_each(config):
 
-    runner_cnt  = config.workload['distribution']['runner-count']
-    rounds_per  = config.workload['distribution']['rounds-per-runner']
-    repeat      = config.workload['test']['play_reverses']
-    total_games = runner_cnt * rounds_per // (1 + repeat)
+    # One opening per round. Without reverses, each pair of games is two openings
+    runner_cnt = config.workload['distribution']['runner-count']
+    pairs_per  = config.workload['distribution']['pairs-per-runner']
+    is_datagen = config.workload['test']['type'] == 'DATAGEN'
+    no_reverse = is_datagen and not config.workload['test']['play_reverses']
+    total_open = runner_cnt * pairs_per * (1 + no_reverse)
 
-    return math.ceil(total_games / config.threads)
+    return math.ceil(total_open / config.threads)
 
 def genfens_book_input_name(config):
 
