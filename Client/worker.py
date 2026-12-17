@@ -1391,6 +1391,7 @@ def parse_arguments(client_args):
     p.add_argument('-T', '--threads' , help='Total Threads'               , required=True      )
     p.add_argument('-N', '--nsockets', help='Number of Sockets'           , required=True      )
     p.add_argument('-I', '--identity', help='Machine pseudonym'           , required=False     )
+    p.add_argument(      '--node'    , help='Name of the host Node'       , required=False     )
     p.add_argument(      '--syzygy'  , help='Syzygy WDL'                  , required=False     )
     p.add_argument(      '--fleet'   , help='Fleet Mode'                  , action='store_true')
     p.add_argument(      '--noisy'   , help='Reject time-based workloads' , action='store_true')
