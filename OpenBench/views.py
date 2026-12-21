@@ -874,6 +874,10 @@ def client_submit_error(request, machine):
     FileSystemStorage().save('event%d.log' % (event.id), logfile)
     event.log_file = 'event%d.log' % (event.id); event.save()
 
+    # In strict mode, stop the test on any reported error
+    if OPENBENCH_CONFIG.get('strict_mode'):
+        Test.objects.filter(id=int(request.POST['test_id'])).update(finished=True)
+
     return JsonResponse({})
 
 @csrf_exempt

@@ -7,6 +7,7 @@
     "fastchess_repo_url"    : "https://github.com/AndyGrant/fastchess",
     "fastchess_repo_ref"    : "master",
 
+    "strict_mode"                 : false,
     "use_cross_approval"          : false,
     "require_login_to_view"       : false,
     "require_manual_registration" : false,
