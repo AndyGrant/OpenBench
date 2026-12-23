@@ -166,12 +166,12 @@ def verify_tune_creation(errors, request):
         (verify_draw_adj              , 'draw_adj'),
 
         # Verify everything about the SPSA Settings
-        (verify_float                 , 'spsa_alpha', 'SPSA A-Ratio'),
+        (verify_float                 , 'spsa_A_ratio', 'SPSA A-Ratio'),
         (verify_float                 , 'spsa_alpha', 'SPSA Alpha'),
         (verify_float                 , 'spsa_gamma', 'SPSA Gamma'),
         (verify_integer               , 'spsa_iterations', 'SPSA Iterations'),
         (verify_integer               , 'spsa_pairs_per', 'SPSA Pairs-Per'),
-        (verify_greater_than          , 'spsa_alpha', 'SPSA A-Ratio', 0.00),
+        (verify_greater_than          , 'spsa_A_ratio', 'SPSA A-Ratio', 0.00),
         (verify_greater_than          , 'spsa_alpha', 'SPSA Alpha', 0.00),
         (verify_greater_than          , 'spsa_gamma', 'SPSA Gamma', 0.00),
         (verify_greater_than          , 'spsa_iterations', 'SPSA Iterations', 0),
@@ -372,7 +372,7 @@ def verify_spsa_distribution_type(errors, request, field, field_name):
     except: errors.append('%s must be in %s' % (field_name, ', '.join(candidates)))
 
 def verify_upload_pgns(errors, request, field, field_name):
-    try: request.POST[field] in ['FALSE', 'COMPACT', 'VERBOSE']
+    try: assert request.POST[field] in ['FALSE', 'COMPACT', 'VERBOSE']
     except: errors.append('"%s" must be FALSE, COMPACT, or VERBOSE' % (field_name))
 
 def verify_datagen_games(errors, request, field):
